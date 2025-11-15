@@ -1,19 +1,19 @@
-import { useState } from 'react'
-import './App.css'
+// import { useState } from "react";
+import "./App.css";
 import Cart from "./Cart";
-import ProductList from './ProductList';
-import { PRODUCTS } from './product';
+import ProductList from "./ProductList";
+import { PRODUCTS } from "./product";
 
 function App() {
-  const [cart, setCart] = useState([])
-
   return (
-     <div className='App'>
+    <div className="App">
       <h3>Welcome to the Store</h3>
-      <ProductList products={PRODUCTS} setCart={setCart} />
-      <Cart setCart={setCart} cart={cart}/>
-     </div>
-  )
+      <div className="grid">
+        <ProductList products={PRODUCTS} className="productList" />
+        <Cart className="cart" />
+      </div>
+    </div>
+  );
 }
 
 export default App;

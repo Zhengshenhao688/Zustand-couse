@@ -1,24 +1,21 @@
-const Cart = ({ cart, setCart }) => {
+import { useCartStore } from "./store/cart-store";
+
+const Cart = () => {
+  const cart = useCartStore((state) => state.cart);
+  const removeFromCart = useCartStore((state) => state.removeFromCart);
+  const clearCart = useCartStore((state) => state.clearCart);
+
   return (
     <>
       <h2>Cart</h2>
+
       {cart.map((product) => (
-        <div key={product.id}>
+        <div key={product.id}> 
           <span>{[product.name]}</span>
-          <button
-            onClick={() =>
-              setCart(
-                cart.filter((productItem) => productItem.id !== product.id)
-              )
-            }
-          >
-            Remove
-          </button>
+          <button onClick={() => removeFromCart(product.id)}>Remove</button>
         </div>
       ))}
-      {cart.length > 0 && (
-        <button onClick={() => setCart([])}>Clear Cart</button>
-      )}
+      {cart.length > 0 && <button onClick={clearCart}>Clear Cart</button>}
     </>
   );
 };
