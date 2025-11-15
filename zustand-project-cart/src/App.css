@@ -41,4 +41,12 @@
   color: #888;
 }
 
+.app-grid {
+  display: flex;
+  align-items: flex-start; /* 让左右顶部对齐 */
+  gap: 80px;              /* 左右间距 */
+}
+
+
+
 

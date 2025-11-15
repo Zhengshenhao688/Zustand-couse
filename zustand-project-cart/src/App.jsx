@@ -8,7 +8,7 @@ function App() {
   return (
     <div className="App">
       <h3>Welcome to the Store</h3>
-      <div className="grid">
+      <div className="app-grid">
         <ProductList products={PRODUCTS} className="productList" />
         <Cart className="cart" />
       </div>
